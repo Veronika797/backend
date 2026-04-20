@@ -4,11 +4,11 @@ const getUsers = require("./modules/users");
 
 const server = http.createServer((request, response) => {
   const parsedUrl = new URL(request.url, `http://${request.headers.host}`);
-  const hello = parsedUrl.searchParams.get('hello');
-  const hasUsers = parsedUrl.searchParams.has('users');
+  const hello = parsedUrl.searchParams.get("hello");
+  const hasUsers = parsedUrl.searchParams.has("users");
 
   if (hello !== null) {
-    if (hello === '') {
+    if (hello === "") {
       response.statusCode = 400;
       response.statusMessage = "Bad Request";
       response.setHeader("Content-Type", "text/plain");
@@ -40,7 +40,7 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  if (parsedUrl.searchParams.toString() === '') {
+  if (parsedUrl.searchParams.toString() === "") {
     response.statusCode = 200;
     response.statusMessage = "OK";
     response.setHeader("Content-Type", "text/plain");
@@ -56,6 +56,6 @@ const server = http.createServer((request, response) => {
   response.end();
 });
 
-server.listen(3003, () => {
+server.listen(3003, "127.0.0.1", () => {
   console.log(`Сервер запущен по адресу http://127.0.0.1:3003`);
 });
