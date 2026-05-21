@@ -1,11 +1,18 @@
 {
-  "name": "backend",
+  "name": "skypro-books-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^16.3.1",
+    "express": "^4.22.2",
+    "mongoose": "^8.24.0",
+    "open": "^11.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
